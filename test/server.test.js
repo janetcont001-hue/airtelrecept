@@ -53,6 +53,14 @@ test("creates a short link and loads its receipt from a JSON file", async () => 
   const pageResponse = await fetch(`${baseUrl}/r/${created.id}`);
   assert.equal(pageResponse.status, 200);
   assert.match(pageResponse.headers.get("content-type"), /text\/html/);
+  const page = await pageResponse.text();
+  assert.match(page, /href="\/styles\.css"/);
+  assert.match(page, /src="\/app\.js"/);
+
+  const styleResponse = await fetch(`${baseUrl}/styles.css`);
+  assert.equal(styleResponse.status, 200);
+  const scriptResponse = await fetch(`${baseUrl}/app.js`);
+  assert.equal(scriptResponse.status, 200);
 
   const loadedResponse = await fetch(`${baseUrl}/api/receipts/${created.id}`);
   assert.equal(loadedResponse.status, 200);
